@@ -1,0 +1,9 @@
+{
+  "mode": "siso",
+  "seed": 2026,
+  "snr_db": 12.0,
+  "payload_bits": 2048,
+  "num_packets": 20,
+  "modulation": "AI_ADAPTIVE",
+  "target_ber": 0.01
+}

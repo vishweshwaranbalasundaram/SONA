@@ -1,0 +1,9 @@
+{
+  "mode": "mimo_beamforming",
+  "seed": 8701,
+  "seeds": [8701, 8702, 8703],
+  "channels": 20,
+  "snrs": [0.0, 4.0, 8.0, 12.0, 16.0, 20.0],
+  "n_data_symbols": 4,
+  "bootstrap_replicates": 100
+}

@@ -1,0 +1,9 @@
+{
+  "mode": "ofdm",
+  "seed": 2026,
+  "snr_db": 12.0,
+  "num_packets": 20,
+  "target_per": 0.1,
+  "csi_mode": "LS",
+  "controller_policy": "existing_sona"
+}

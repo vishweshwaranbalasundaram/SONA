@@ -1,0 +1,11 @@
+{
+  "mode": "multiuser_ofdma",
+  "seed": 9101,
+  "seeds": [9101, 9102, 9103],
+  "slots": 40,
+  "users": 4,
+  "nfft": 64,
+  "n_data_symbols": 4,
+  "snrs": [0.0, 4.0, 8.0, 12.0, 16.0, 20.0],
+  "bootstrap_replicates": 100
+}

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-labelledby="title desc">
+  <title id="title">SONA system architecture</title>
+  <desc id="desc">Configuration and the run orchestration dispatch into distinct validated SISO/OFDM, mobility, and spatial/multi-user simulation paths. Their measured outputs are summarized in reports, which the dashboard reads.</desc>
+  <defs>
+    <style>
+      .bg{fill:#f7f9fc}.box{fill:#fff;stroke:#315779;stroke-width:2;rx:14}.core{fill:#e7f1fb;stroke:#1769aa;stroke-width:2;rx:14}.output{fill:#e8f5ee;stroke:#30845b;stroke-width:2;rx:14}.title{font:700 26px 'Segoe UI',Arial,sans-serif;fill:#18324b}.head{font:700 18px 'Segoe UI',Arial,sans-serif;fill:#18324b}.body{font:15px 'Segoe UI',Arial,sans-serif;fill:#334e68}.small{font:14px 'Segoe UI',Arial,sans-serif;fill:#486581}.arrow{stroke:#526d82;stroke-width:2.5;fill:none;marker-end:url(#arrow)}.line{stroke:#7890a4;stroke-width:2;fill:none}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L9,3 z" fill="#526d82"/></marker>
+  </defs>
+  <rect class="bg" width="1200" height="700"/>
+  <text class="title" x="600" y="45" text-anchor="middle">SONA — AI-Native RAN Research Prototype</text>
+
+  <rect class="core" x="55" y="85" width="300" height="100"/>
+  <text class="head" x="205" y="122" text-anchor="middle">Configuration and CLI</text>
+  <text class="body" x="205" y="151" text-anchor="middle">JSON configs · reproducible seeds</text>
+
+  <rect class="core" x="450" y="85" width="300" height="100"/>
+  <text class="head" x="600" y="122" text-anchor="middle">Run orchestration</text>
+  <text class="body" x="600" y="151" text-anchor="middle">Mode adapters · run manifests</text>
+
+  <rect class="core" x="845" y="85" width="300" height="100"/>
+  <text class="head" x="995" y="122" text-anchor="middle">Streamlit dashboard</text>
+  <text class="body" x="995" y="151" text-anchor="middle">Run controls · report exploration</text>
+
+  <path class="arrow" d="M355 135 H445"/>
+  <path class="line" d="M600 185 V225 H200 M600 225 H1000"/>
+  <path class="arrow" d="M200 225 V265"/><path class="arrow" d="M600 225 V265"/><path class="arrow" d="M1000 225 V265"/>
+
+  <rect class="box" x="45" y="275" width="310" height="135"/>
+  <text class="head" x="200" y="313" text-anchor="middle">Validated SISO and OFDM</text>
+  <text class="body" x="200" y="343" text-anchor="middle">Experiment 31 packet/HARQ simulator</text>
+  <text class="body" x="200" y="369" text-anchor="middle">Experiment 25 SISO reliability model</text>
+  <text class="body" x="200" y="393" text-anchor="middle">Experiment 35 OFDM PER prediction</text>
+
+  <rect class="box" x="445" y="275" width="310" height="135"/>
+  <text class="head" x="600" y="313" text-anchor="middle">Time-varying OFDM</text>
+  <text class="body" x="600" y="343" text-anchor="middle">Fresh channels · mobility · Doppler</text>
+  <text class="body" x="600" y="369" text-anchor="middle">Controller and predictor comparisons</text>
+  <text class="body" x="600" y="393" text-anchor="middle">Measured packet and HARQ outcomes</text>
+
+  <rect class="box" x="845" y="275" width="310" height="135"/>
+  <text class="head" x="1000" y="313" text-anchor="middle">Spatial and multi-user links</text>
+  <text class="body" x="1000" y="343" text-anchor="middle">2×2 MIMO · SVD beamforming</text>
+  <text class="body" x="1000" y="369" text-anchor="middle">Multi-user OFDMA scheduling</text>
+  <text class="body" x="1000" y="393" text-anchor="middle">Backend-specific metrics and assumptions</text>
+
+  <rect class="output" x="210" y="500" width="780" height="100"/>
+  <text class="head" x="600" y="538" text-anchor="middle">Measured decisions and outcomes</text>
+  <text class="body" x="600" y="570" text-anchor="middle">PER · success · outage · delivered bits · goodput · HARQ · resource allocation · confidence intervals</text>
+  <path class="arrow" d="M200 410 V450 H600 V492"/><path class="arrow" d="M600 410 V492"/><path class="arrow" d="M1000 410 V450 H600 V492"/>
+  <path class="arrow" d="M990 550 H1080 V225 H995 V192"/>
+  <text class="small" x="600" y="650" text-anchor="middle">SISO, OFDM, MIMO, and OFDMA results are reported independently; no cross-PHY score is implied.</text>
+</svg>

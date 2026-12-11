@@ -1,0 +1,28 @@
+# Limitations
+
+- The training dataset is synthetic, not captured hardware data.
+- The supported channel model is SISO, flat block-Rayleigh fading with complex AWGN.
+- The model was not trained on OFDM, MIMO, multipath, beamforming, Doppler, or mobility distributions.
+- The supported Es/N0 domain is approximately -2 dB to 26 dB.
+- Outside that range, model decisions are disabled unless explicitly allowed for out-of-domain analysis.
+- Calibration offsets are empirical 95th-percentile residual adjustments, not formal distribution-free guarantees.
+- AI predictions are not measured BER.
+- Finite Monte Carlo tests can produce different results from model predictions.
+- Random Forest inference runs on CPU; CUDA is not required.
+- The dashboard is a local research demonstration, not a production 6G system or 3GPP-certified implementation.
+- Independent OFDM policy validation uses the simplified Experiment 31 SISO frequency-selective Rayleigh/AWGN backend with CRC, Hamming coding, and at most three Chase-combined HARQ attempts.
+- OFDM adaptive decisions use an Experiment 35 Random Forest PER model. Its predicted PER is an empirical estimate, not a formal reliability guarantee.
+- Adaptive and fixed modulation outcomes are paired on the same newly generated channel and payload; modulation-specific packet runs share a reproducible AWGN random stream. Different waveform lengths and modulation mappings prevent exact sample-by-sample waveform noise equivalence.
+- Wilson intervals treat packet outcomes as Bernoulli trials and do not adjust for dependence among SNR points sharing a channel realization or for channel-level clustering.
+- Experiment 35 PER diagnostics instead use leave-one-seed-out calibration predictions and percentile bootstrap intervals that resample each seed/channel cluster with all its SNR observations intact. Only three random seeds are available, so fold-to-fold calibration uncertainty remains large.
+- The Experiment 35 PER model is evaluated against the independent packet-error outcomes; actual BER exists in the saved results, but no matching predicted BER was generated for that evaluation, so BER prediction scores are omitted.
+- Candidate calibration is retained only when its held-out Brier improvement is at least 2%, the paired cluster-bootstrap interval excludes zero improvement, and log loss is within 1% of the raw model. The original Experiment 35 bundle is never modified.
+- Controller 2.0's throughput-aware objective is modulation bits per symbol multiplied by predicted post-HARQ packet success; it is a spectral-efficiency proxy and cannot account for HARQ airtime because Experiment 35 has no predicted attempt-count distribution. Realized HARQ attempts and bits per channel use are reported only as simulation outcomes, never as decision inputs.
+- Controller risk weights and failure cost express operator-selected service tradeoffs. Benchmark results are conditional on their configured values and should not be treated as universal policy rankings.
+- The mobility channel is a first-order Gauss-Markov model whose one-step correlation matches J0(2*pi*fD*dt); its multi-step correlation is rho^k and it is not a full Clarke/Jakes or standardized channel simulator. Fading is constant within each Experiment 31 packet/HARQ transaction.
+- Mobility channel prediction uses a previous noisy pilot LS estimate. The perfect-future CSI mode is an oracle reference and is not deployable; its zero channel-estimation error does not guarantee the best measured PER under an out-of-distribution reliability model.
+- The MIMO, beamforming and multi-user OFDMA subsystems are separate research links. The 2x2 multiplexing model uses uncoded QPSK, orthogonal full-band LS pilots and Sionna ZF/LMMSE detection. Rank-one SVD beamforming uses noisy pilot CSI, one QPSK stream and scalar receive combining. Neither extends Experiment 31 or claims Experiment 35 prediction validity, channel coding, HARQ, mobility, or NR standardization.
+- Multi-user OFDMA is a single-transmit-antenna, single-cell model with independent per-user frequency-selective channels, one pilot symbol and fixed uncoded QPSK. It omits inter-cell interference, codeword adaptation, HARQ, MIMO scheduling and control-channel costs. Its max-rate and proportional-fair utilities use a Gray-QPSK AWGN approximation from noisy pilot CSI; actual packet errors and goodput come from the simulator.
+- Multi-user scheduler comparisons are conditional on packetizing all of a user's allocated subcarriers across the slot into one uncoded packet. Any bit error fails that packet, so measured PER depends on the allocation size. Proportional-fair state uses smoothed predicted service rather than binary whole-packet outcomes to avoid unstable state from this packet definition.
+- The default independent validation is a finite Monte Carlo experiment (three seeds, 30 channels per seed, six SNR points); confidence intervals and measured rates are conditional on this simulator and configuration.
+- No NVIDIA endorsement, production certification, or hardware-radio validation is claimed.

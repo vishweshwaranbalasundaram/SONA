@@ -1,0 +1,8 @@
+numpy
+pandas
+matplotlib
+streamlit
+scikit-learn
+sionna==2.2.1
+joblib
+pytest

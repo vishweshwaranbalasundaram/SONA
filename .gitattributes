@@ -1,0 +1,7 @@
+# The validated SISO inference bundle is larger than GitHub's 50 MB warning
+# threshold. Store its exact existing bytes through Git LFS.
+/outputs/experiment25_reliability_controller.joblib filter=lfs diff=lfs merge=lfs -text
+
+# Research figures and model binaries are not text files.
+*.png binary
+*.joblib binary
